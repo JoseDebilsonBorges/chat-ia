@@ -15,7 +15,15 @@ const state = {
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const whatsappAdvice =
-  'Teste com Node 20 LTS, internet sem VPN/proxy, limpe a sessao do WhatsApp no painel e rode npm install para atualizar dependencias.';
+  'Teste com Node 20 LTS, internet sem VPN/proxy, limpe a sessão do WhatsApp no painel e rode npm install para atualizar as dependências.';
+const statusLabels = {
+  connected: 'conectado',
+  connecting: 'conectando',
+  disconnected: 'desconectado',
+  reconnecting: 'reconectando',
+  qr: 'aguardando QR Code',
+  error: 'com erro'
+};
 
 async function api(path, options = {}) {
   const response = await fetch(`/api${path}`, {
@@ -47,7 +55,7 @@ function renderRows(target, rows, emptyText) {
 function render() {
   const company = state.empresas[0] || {};
   const settings = state.settings[0] || {};
-  $('#companyLine').textContent = `${company.nome || 'Empresa'} - ${company.tipo_negocio || 'comercio'} - modo ${company.modo || 'pedidos'}`;
+  $('#companyLine').textContent = `${company.nome || 'Empresa'} - ${company.tipo_negocio || 'comércio'} - modo ${company.modo || 'pedidos'}`;
   $('#metricClientes').textContent = state.clientes.length;
   $('#metricConversas').textContent = state.conversas.length;
   $('#metricPedidos').textContent = state.pedidos.length;
@@ -55,7 +63,7 @@ function render() {
 
   const badge = $('#waBadge');
   const status = state.whatsapp.status || 'desconectado';
-  badge.textContent = `WhatsApp ${status}`;
+  badge.textContent = `WhatsApp ${statusLabels[status] || status}`;
   badge.classList.toggle('connected', state.whatsapp.status === 'connected');
 
   const qrBox = $('#qrBox');
@@ -68,7 +76,7 @@ function render() {
   } else if (status === 'connected') {
     qrBox.innerHTML = '<p>WhatsApp conectado com sucesso.</p>';
   } else {
-    qrBox.innerHTML = `<p>Status: ${status}</p>`;
+    qrBox.innerHTML = `<p>Status: ${statusLabels[status] || status}</p>`;
   }
 
   renderRows(
@@ -100,7 +108,7 @@ function render() {
     state.mensagens
       .slice()
       .reverse()
-      .map((m) => `<div class="row"><strong>${m.direcao}</strong><span>${m.texto}</span><span>${m.canal}</span><small>${formatDate(m.created_at)}</small></div>`),
+      .map((m) => `<div class="row"><strong>${m.direcao === 'entrada' ? 'Recebida' : 'Enviada'}</strong><span>${m.texto}</span><span>${m.canal}</span><small>${formatDate(m.created_at)}</small></div>`),
     'Nenhuma conversa ainda.'
   );
 
@@ -124,7 +132,7 @@ function render() {
 
   renderRows(
     $('#productsList'),
-    state.produtos.map((p) => `<div class="row"><strong>${p.nome}</strong><span>${p.tipo}</span><span>${money(p.preco)}</span><small>${p.ativo ? 'ativo' : 'inativo'}</small></div>`),
+    state.produtos.map((p) => `<div class="row"><strong>${p.nome}</strong><span>${p.tipo === 'servico' ? 'serviço' : p.tipo}</span><span>${money(p.preco)}</span><small>${p.ativo ? 'ativo' : 'inativo'}</small></div>`),
     'Nenhum produto cadastrado.'
   );
 

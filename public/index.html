@@ -23,7 +23,7 @@
         <button class="tab" data-tab="pedidos">Pedidos</button>
         <button class="tab" data-tab="agendamentos">Agendamentos</button>
         <button class="tab" data-tab="produtos">Produtos</button>
-        <button class="tab" data-tab="config">Configuracoes</button>
+        <button class="tab" data-tab="config">Configurações</button>
       </nav>
     </aside>
 
@@ -49,7 +49,7 @@
             <div id="recentMessages" class="list"></div>
           </section>
           <section class="panel">
-            <h2>Ultimos pedidos</h2>
+            <h2>Últimos pedidos</h2>
             <div id="recentOrders" class="list"></div>
           </section>
         </div>
@@ -57,7 +57,7 @@
 
       <section id="whatsapp" class="view">
         <section class="panel">
-          <h2>Conexao por QR Code</h2>
+          <h2>Conexão por QR Code</h2>
           <div class="actions">
             <button id="connectBtn">Conectar WhatsApp</button>
             <button id="disconnectBtn" class="secondary">Desconectar</button>
@@ -76,15 +76,15 @@
 
       <section id="produtos" class="view">
         <section class="panel">
-          <h2>Produtos e servicos</h2>
+          <h2>Produtos e serviços</h2>
           <form id="productForm" class="inline-form">
             <input name="nome" placeholder="Nome" required />
-            <input name="preco" placeholder="Preco" type="number" step="0.01" required />
+            <input name="preco" placeholder="Preço" type="number" step="0.01" required />
             <select name="tipo">
               <option value="produto">Produto</option>
-              <option value="servico">Servico</option>
+              <option value="servico">Serviço</option>
             </select>
-            <input name="descricao" placeholder="Descricao" />
+            <input name="descricao" placeholder="Descrição" />
             <button>Adicionar</button>
           </form>
           <div id="productsList" class="table"></div>
@@ -93,17 +93,17 @@
 
       <section id="config" class="view">
         <section class="panel">
-          <h2>Configuracoes da IA</h2>
+          <h2>Configurações da IA</h2>
           <form id="settingsForm" class="settings-form">
-            <label>Nome do comercio<input name="nome" /></label>
-            <label>Tipo de negocio<input name="tipo_negocio" /></label>
+            <label>Nome do comércio<input name="nome" /></label>
+            <label>Tipo de negócio<input name="tipo_negocio" /></label>
             <label>Modo<select name="modo"><option value="pedidos">Pedidos</option><option value="agendamento">Agendamento</option></select></label>
-            <label>Horario de atendimento<input name="horario_atendimento" /></label>
+            <label>Horário de atendimento<input name="horario_atendimento" /></label>
             <label>Mensagem inicial<textarea name="mensagem_inicial"></textarea></label>
             <label>IA<select name="ai_provider"><option value="mock">Modo teste gratuito</option><option value="openai">OpenAI</option></select></label>
             <label>Modelo OpenAI<input name="openai_model" /></label>
-            <label class="check"><input name="atendimento_automatico" type="checkbox" /> Atendimento automatico ativo</label>
-            <button>Salvar configuracoes</button>
+            <label class="check"><input name="atendimento_automatico" type="checkbox" /> Atendimento automático ativo</label>
+            <button>Salvar configurações</button>
           </form>
         </section>
       </section>

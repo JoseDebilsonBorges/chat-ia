@@ -22,9 +22,10 @@ const authDir = path.resolve('auth', 'baileys');
 const makeWASocket = baileys.default || baileys.makeWASocket || baileys;
 const randomDelay = () =>
   Math.floor(Math.random() * (config.whatsapp.delayMaxMs - config.whatsapp.delayMinMs + 1)) + config.whatsapp.delayMinMs;
+const humanReplyDelay = (text) => Math.min(config.whatsapp.delayMaxMs + 2500, randomDelay() + text.length * 18);
 
 const connectionAdvice =
-  'Teste com Node 20 LTS, internet sem VPN/proxy, limpe a sessao do WhatsApp no painel e rode npm install para atualizar dependencias.';
+  'Teste com Node 20 LTS, internet sem VPN/proxy, limpe a sessão do WhatsApp no painel e rode npm install para atualizar as dependências.';
 
 function serializeError(error) {
   if (!error) return null;
@@ -228,7 +229,7 @@ export class WhatsAppService extends EventEmitter {
       return this.getStatus();
     } catch (error) {
       this.status = 'error';
-      this.lastError = `Nao foi possivel limpar a sessao. ${publicErrorMessage(error)}`;
+      this.lastError = `Não foi possível limpar a sessão. ${publicErrorMessage(error)}`;
       logger.error('Failed to clear WhatsApp auth session', serializeError(error));
       this.emit('status', this.getStatus());
       return this.getStatus();
@@ -266,7 +267,10 @@ export class WhatsAppService extends EventEmitter {
       const products = this.db.all('produtos').filter((item) => item.empresa_id === company.id);
       const reply = await generateAiReply({ company, settings, products, history, fallback });
 
-      await sleep(randomDelay());
+      await this.sock.readMessages([message.key]);
+      await this.sock.sendPresenceUpdate('composing', remoteJid);
+      await sleep(humanReplyDelay(reply));
+      await this.sock.sendPresenceUpdate('paused', remoteJid);
       await this.sock.sendMessage(remoteJid, { text: reply });
       await this.db.addMessage({
         empresa_id: company.id,

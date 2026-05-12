@@ -17,12 +17,12 @@ export const config = {
   dataDir: process.env.DATA_DIR || './data',
   business: {
     name: process.env.BUSINESS_NAME || 'Meu Comercio',
-    type: process.env.BUSINESS_TYPE || 'comercio',
+    type: process.env.BUSINESS_TYPE || 'comércio',
     mode: process.env.BUSINESS_MODE === 'agendamento' ? 'agendamento' : 'pedidos',
     hours: process.env.BUSINESS_HOURS || 'Segunda a sexta, 09:00 as 18:00',
     welcomeMessage:
       process.env.WELCOME_MESSAGE ||
-      'Ola! 😊 Sou a assistente virtual do atendimento. Como posso te ajudar hoje?'
+      'Olá! 😊 Sou a assistente virtual do atendimento. Como posso te ajudar hoje?'
   },
   whatsapp: {
     autoReplyEnabled: toBool(process.env.AUTO_REPLY_ENABLED, true),
