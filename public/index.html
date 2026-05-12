@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IA Atendente WhatsApp</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">IA</span>
+        <div>
+          <strong>Atendente</strong>
+          <small>WhatsApp Business</small>
+        </div>
+      </div>
+      <nav>
+        <button class="tab active" data-tab="dashboard">Dashboard</button>
+        <button class="tab" data-tab="whatsapp">WhatsApp</button>
+        <button class="tab" data-tab="clientes">Clientes</button>
+        <button class="tab" data-tab="conversas">Conversas</button>
+        <button class="tab" data-tab="pedidos">Pedidos</button>
+        <button class="tab" data-tab="agendamentos">Agendamentos</button>
+        <button class="tab" data-tab="produtos">Produtos</button>
+        <button class="tab" data-tab="config">Configuracoes</button>
+      </nav>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="companyLine">Carregando empresa...</p>
+        </div>
+        <span id="waBadge" class="badge">WhatsApp desconectado</span>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="metrics">
+          <article><span>Clientes</span><strong id="metricClientes">0</strong></article>
+          <article><span>Conversas</span><strong id="metricConversas">0</strong></article>
+          <article><span>Pedidos</span><strong id="metricPedidos">0</strong></article>
+          <article><span>Agendamentos</span><strong id="metricAgendamentos">0</strong></article>
+        </div>
+        <div class="grid two">
+          <section class="panel">
+            <h2>Conversas recentes</h2>
+            <div id="recentMessages" class="list"></div>
+          </section>
+          <section class="panel">
+            <h2>Ultimos pedidos</h2>
+            <div id="recentOrders" class="list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="whatsapp" class="view">
+        <section class="panel">
+          <h2>Conexao por QR Code</h2>
+          <div class="actions">
+            <button id="connectBtn">Conectar WhatsApp</button>
+            <button id="disconnectBtn" class="secondary">Desconectar</button>
+            <button id="clearSessionBtn" class="danger" type="button">Limpar sessão</button>
+          </div>
+          <div id="qrBox" class="qr-box">
+            <p>Clique em conectar para gerar o QR Code.</p>
+          </div>
+        </section>
+      </section>
+
+      <section id="clientes" class="view"><section class="panel"><h2>Clientes</h2><div id="clientsList" class="table"></div></section></section>
+      <section id="conversas" class="view"><section class="panel"><h2>Conversas</h2><div id="messagesList" class="table"></div></section></section>
+      <section id="pedidos" class="view"><section class="panel"><h2>Pedidos</h2><div id="ordersList" class="table"></div></section></section>
+      <section id="agendamentos" class="view"><section class="panel"><h2>Agendamentos</h2><div id="appointmentsList" class="table"></div></section></section>
+
+      <section id="produtos" class="view">
+        <section class="panel">
+          <h2>Produtos e servicos</h2>
+          <form id="productForm" class="inline-form">
+            <input name="nome" placeholder="Nome" required />
+            <input name="preco" placeholder="Preco" type="number" step="0.01" required />
+            <select name="tipo">
+              <option value="produto">Produto</option>
+              <option value="servico">Servico</option>
+            </select>
+            <input name="descricao" placeholder="Descricao" />
+            <button>Adicionar</button>
+          </form>
+          <div id="productsList" class="table"></div>
+        </section>
+      </section>
+
+      <section id="config" class="view">
+        <section class="panel">
+          <h2>Configuracoes da IA</h2>
+          <form id="settingsForm" class="settings-form">
+            <label>Nome do comercio<input name="nome" /></label>
+            <label>Tipo de negocio<input name="tipo_negocio" /></label>
+            <label>Modo<select name="modo"><option value="pedidos">Pedidos</option><option value="agendamento">Agendamento</option></select></label>
+            <label>Horario de atendimento<input name="horario_atendimento" /></label>
+            <label>Mensagem inicial<textarea name="mensagem_inicial"></textarea></label>
+            <label>IA<select name="ai_provider"><option value="mock">Modo teste gratuito</option><option value="openai">OpenAI</option></select></label>
+            <label>Modelo OpenAI<input name="openai_model" /></label>
+            <label class="check"><input name="atendimento_automatico" type="checkbox" /> Atendimento automatico ativo</label>
+            <button>Salvar configuracoes</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
